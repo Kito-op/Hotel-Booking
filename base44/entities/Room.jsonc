@@ -1,0 +1,64 @@
+{
+  "name": "Room",
+  "type": "object",
+  "description": "\u0411\u043e\u0434\u0438\u0442 \u04e9\u0440\u04e9\u04e9 \u2014 \u0434\u0443\u0433\u0430\u0430\u0440, \u0434\u0430\u0432\u0445\u0430\u0440, \u0442\u04e9\u043b\u04e9\u0432",
+  "properties": {
+    "room_number": {
+      "type": "string",
+      "description": "\u04e8\u0440\u04e9\u04e9\u043d\u0438\u0439 \u0434\u0443\u0433\u0430\u0430\u0440"
+    },
+    "room_type_id": {
+      "type": "string",
+      "description": "\u0425\u0430\u0440\u044c\u044f\u0430\u043b\u0430\u0433\u0434\u0430\u0445 \u04e9\u0440\u04e9\u04e9\u043d\u0438\u0439 \u0442\u04e9\u0440\u043b\u0438\u0439\u043d id"
+    },
+    "floor": {
+      "type": "number",
+      "description": "\u0414\u0430\u0432\u0445\u0430\u0440"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "available",
+        "occupied",
+        "maintenance"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "gray"
+      ],
+      "default": "available",
+      "description": "\u04e8\u0440\u04e9\u04e9\u043d\u0438\u0439 \u0442\u04e9\u043b\u04e9\u0432"
+    },
+    "notes": {
+      "type": "string",
+      "description": "\u0422\u044d\u043c\u0434\u044d\u0433\u043b\u044d\u043b"
+    }
+  },
+  "required": [
+    "room_number",
+    "room_type_id"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

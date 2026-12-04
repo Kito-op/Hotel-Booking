@@ -1,0 +1,114 @@
+{
+  "name": "Booking",
+  "type": "object",
+  "description": "\u04e8\u0440\u04e9\u04e9\u043d\u0438\u0439 \u0437\u0430\u0445\u0438\u0430\u043b\u0433\u0430",
+  "properties": {
+    "booking_code": {
+      "type": "string",
+      "description": "\u0417\u0430\u0445\u0438\u0430\u043b\u0433\u044b\u043d \u043a\u043e\u0434"
+    },
+    "room_type_id": {
+      "type": "string",
+      "description": "\u04e8\u0440\u04e9\u04e9\u043d\u0438\u0439 \u0442\u04e9\u0440\u043b\u0438\u0439\u043d id"
+    },
+    "room_type_name": {
+      "type": "string",
+      "description": "\u04e8\u0440\u04e9\u04e9\u043d\u0438\u0439 \u0442\u04e9\u0440\u043b\u0438\u0439\u043d \u043d\u044d\u0440"
+    },
+    "room_id": {
+      "type": "string",
+      "description": "\u041e\u043b\u0433\u043e\u0433\u0434\u0441\u043e\u043d \u04e9\u0440\u04e9\u04e9\u043d\u0438\u0439 id"
+    },
+    "room_number": {
+      "type": "string",
+      "description": "\u041e\u043b\u0433\u043e\u0433\u0434\u0441\u043e\u043d \u04e9\u0440\u04e9\u04e9\u043d\u0438\u0439 \u0434\u0443\u0433\u0430\u0430\u0440"
+    },
+    "guest_name": {
+      "type": "string",
+      "description": "\u0417\u043e\u0447\u043d\u044b \u043d\u044d\u0440"
+    },
+    "guest_email": {
+      "type": "string",
+      "description": "\u0417\u043e\u0447\u043d\u044b \u0438-\u043c\u044d\u0439\u043b"
+    },
+    "guest_phone": {
+      "type": "string",
+      "description": "\u0417\u043e\u0447\u043d\u044b \u0443\u0442\u0430\u0441"
+    },
+    "guests_count": {
+      "type": "number",
+      "description": "\u0425\u04af\u043d\u0438\u0439 \u0442\u043e\u043e"
+    },
+    "check_in": {
+      "type": "string",
+      "description": "\u0418\u0440\u044d\u0445 \u04e9\u0434\u04e9\u0440 (YYYY-MM-DD)"
+    },
+    "check_out": {
+      "type": "string",
+      "description": "\u0413\u0430\u0440\u0430\u0445 \u04e9\u0434\u04e9\u0440 (YYYY-MM-DD)"
+    },
+    "nights": {
+      "type": "number",
+      "description": "\u0428\u04e9\u043d\u0438\u0439\u043d \u0442\u043e\u043e"
+    },
+    "total_price": {
+      "type": "number",
+      "description": "\u041d\u0438\u0439\u0442 \u04af\u043d\u044d (\u20ae)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "confirmed",
+        "checked_in",
+        "checked_out",
+        "cancelled"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "blue",
+        "gray",
+        "red"
+      ],
+      "default": "pending",
+      "description": "\u0417\u0430\u0445\u0438\u0430\u043b\u0433\u044b\u043d \u0442\u04e9\u043b\u04e9\u0432"
+    },
+    "note": {
+      "type": "string",
+      "description": "\u0417\u043e\u0447\u043d\u044b \u0442\u044d\u043c\u0434\u044d\u0433\u043b\u044d\u043b"
+    }
+  },
+  "required": [
+    "check_in",
+    "check_out",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
